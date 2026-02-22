@@ -1,0 +1,43 @@
+DROP DATABASE IF EXISTS currencydb;
+
+
+CREATE DATABASE currencydb
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE currencydb;
+
+
+ 
+CREATE TABLE currency (
+    abbreviation CHAR(3) PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    rate_to_usd DECIMAL(12,6) NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP
+);
+
+
+INSERT INTO currency (abbreviation, name, rate_to_usd) VALUES
+('USD', 'US Dollar', 1.000000),
+('EUR', 'Euro', 0.920000),
+('GBP', 'British Pound', 0.790000),
+('JPY', 'Japanese Yen', 149.500000),
+('SEK', 'Swedish Krona', 10.500000),
+('AUD', 'Australian Dollar', 1.520000),
+('CAD', 'Canadian Dollar', 1.350000),
+('CHF', 'Swiss Franc', 0.880000);
+
+
+
+
+CREATE USER 'appuser'@'localhost'
+IDENTIFIED BY 'AppUserStrongPassword123!';
+
+
+
+GRANT SELECT, UPDATE
+ON currencydb.currency
+TO 'appuser'@'localhost';
+
+FLUSH PRIVILEGES;
