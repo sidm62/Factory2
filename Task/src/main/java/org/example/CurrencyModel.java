@@ -16,7 +16,7 @@ public class CurrencyModel {
         return currencies;
     }
 
-    // Load currencies from MariaDB
+
     public void loadFromDatabase(String url, String user, String password) {
         currencies.clear(); // clear old data
 
