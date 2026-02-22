@@ -97,7 +97,7 @@ public class CurrencyView {
 
     private void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error");
+        alert.setTitle("Errorx");
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
