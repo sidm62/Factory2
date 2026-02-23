@@ -46,7 +46,7 @@ public class DictionaryView {
         searchButton.setOnAction(e -> {
             String inputWord = wordField.getText();
             String result = controller.search(inputWord);
-            resultArea.setText(result);
+            resultArea.setText(result != null ? result : "Word not found!");
         });
 
         Scene scene = new Scene(root, 400, 250);
