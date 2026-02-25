@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10"
+      alignment="TOP_CENTER"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.NoteController"
+      prefWidth="400"
+      prefHeight="500">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <TextField fx:id="titleField"
+               promptText="Enter note title"/>
+
+    <TextArea fx:id="noteArea"
+              promptText="Write your note here..."
+              prefHeight="150"/>
+
+    <Button text="Add"
+            onAction="#handleAddNote"/>
+
+    <TextArea fx:id="displayArea"
+              editable="false"
+              prefHeight="200"
+              promptText="Saved notes will appear here..."/>
+
+</VBox>
