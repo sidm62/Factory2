@@ -1,6 +1,6 @@
 package org.example;
 
-public enum PassengerType {
+public enum TicketType {
     ECONOMY,
     BUSINESS,
     FIRST_CLASS
