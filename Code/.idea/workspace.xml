@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="80fa231e-5265-413d-88b0-395b27826d63" name="Changes" comment="ddd">
+      <change afterPath="$PROJECT_DIR$/src/module61/Dictionary.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/module61/DictionaryController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/module61/DictionaryView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/module4/ReadMe" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_C:/Users/sidru/IdeaProjects/Code" value="38C8HirwNU1LQdmkLTOsTZHKaaM" />
+    </persistenceIdMap>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="SimpleSourceFile" />
+        <option value="module-info" />
+        <option value="Enum" />
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/src" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;sidm62&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/sidm62/Code.git&quot;,
+    &quot;accountId&quot;: &quot;be167de5-8f9e-4f97-bb54-e49e2945113d&quot;
+  }
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="jar://$USER_HOME$/.jdks/openjdk-25.0.1/lib/src.zip!/java.se/module-info.java" root0="FORCE_HIGHLIGHTING" />
+    <setting file="jar://$USER_HOME$/.jdks/openjdk-25.0.1/lib/src.zip!/jdk.zipfs/module-info.java" root0="FORCE_HIGHLIGHTING" />
+    <setting file="jar://$USER_HOME$/Downloads/distributions.zip!/Bernoulli.java" root0="FORCE_HIGHLIGHTING" />
+    <setting file="jar://$USER_HOME$/Downloads/distributions.zip!/Beta.java" root0="FORCE_HIGHLIGHTING" />
+    <setting file="jar://$USER_HOME$/Downloads/distributions.zip!/BetaPrime.java" root0="FORCE_HIGHLIGHTING" />
+    <setting file="jar://$USER_HOME$/Downloads/distributions.zip!/Binomial.java" root0="FORCE_HIGHLIGHTING" />
+    <setting file="jar://$USER_HOME$/Downloads/distributions.zip!/Cauchy.java" root0="FORCE_HIGHLIGHTING" />
+    <setting file="jar://$USER_HOME$/Downloads/distributions.zip!/ChiSquare.java" root0="FORCE_HIGHLIGHTING" />
+    <setting file="jar://$USER_HOME$/Downloads/distributions.zip!/Weibull.java" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="38C8HirwNU1LQdmkLTOsTZHKaaM" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.ArrayListTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.BankAccount.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Binary.executor&quot;: &quot;Run&quot;,
+    &quot;Application.CarDriver.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Cat.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ClockTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.CoffeeMakerDriver.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Duplicate.executor&quot;: &quot;Run&quot;,
+    &quot;Application.EventSimulation.executor&quot;: &quot;Run&quot;,
+    &quot;Application.GroceryList.executor&quot;: &quot;Run&quot;,
+    &quot;Application.HelloWorld.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Librarymain.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Main (1).executor&quot;: &quot;Run&quot;,
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Measure.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Multi.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Prime.executor&quot;: &quot;Run&quot;,
+    &quot;Application.QueueTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ReservationSystem.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Service.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Star.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Sum.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Summ.executor&quot;: &quot;Run&quot;,
+    &quot;Application.SummaMain.executor&quot;: &quot;Run&quot;,
+    &quot;Application.TelevisionViewer.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Temp.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Temprature.executor&quot;: &quot;Run&quot;,
+    &quot;Application.VehicleDemo.executor&quot;: &quot;Run&quot;,
+    &quot;Application.module2.Librarymain.executor&quot;: &quot;Run&quot;,
+    &quot;Application.module34.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Application.trangle.executor&quot;: &quot;Run&quot;,
+    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/sidru/IdeaProjects/Code/src&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/sidru/IdeaProjects/Code/assigment 4/src/Main.java&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;SDKs&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;inlay.hints&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\sidru\IdeaProjects\Code\src" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\sidru\IdeaProjects\Code\src\eduni" />
+      <recent name="C:\Users\sidru\IdeaProjects\Code\assigment1" />
+    </key>
+    <key name="ExtractSuperBase.RECENT_KEYS">
+      <recent name="task2" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="task2" />
+    </key>
+    <key name="MoveInnerDialog.RECENTS_KEY">
+      <recent name="module31" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Application.Main">
+    <configuration name="ArrayListTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="module52.ArrayListTest" />
+      <module name="Code" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="module52.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ClockTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="task3.ClockTest" />
+      <module name="Code" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="task3.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="module4.Main" />
+      <module name="Code" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="module4.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ReservationSystem" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="module52.ReservationSystem" />
+      <module name="Code" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="module52.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Summ" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="task3.Summ" />
+      <module name="Code" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="task3.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.Main" />
+        <item itemvalue="Application.ArrayListTest" />
+        <item itemvalue="Application.ReservationSystem" />
+        <item itemvalue="Application.ClockTest" />
+        <item itemvalue="Application.Summ" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.30387.90" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.30387.90" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="80fa231e-5265-413d-88b0-395b27826d63" name="Changes" comment="" />
+      <created>1768292108728</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1768292108728</updated>
+      <workItem from="1768292110860" duration="25601000" />
+      <workItem from="1768461250553" duration="155031000" />
+      <workItem from="1769586915695" duration="10816000" />
+      <workItem from="1769619384923" duration="2572000" />
+      <workItem from="1769626805665" duration="40979000" />
+      <workItem from="1770276509086" duration="36169000" />
+      <workItem from="1770719828688" duration="5903000" />
+      <workItem from="1770737465601" duration="8919000" />
+      <workItem from="1770787749082" duration="320000" />
+      <workItem from="1770788086426" duration="1904000" />
+      <workItem from="1770794742538" duration="40000" />
+      <workItem from="1770795078683" duration="1622000" />
+      <workItem from="1770813357737" duration="79000" />
+      <workItem from="1771078878816" duration="7540000" />
+    </task>
+    <task id="LOCAL−00001" summary="dd">
+      <option name="closed" value="true" />
+      <created>1768296194433</created>
+      <option name="number" value="LOCAL−00001" />
+      <option name="presentableId" value="LOCAL−00001" />
+      <updated>1768296194433</updated>
+    </task>
+    <task id="LOCAL−00002" summary="dd">
+      <option name="closed" value="true" />
+      <created>1768823913059</created>
+      <option name="number" value="LOCAL−00002" />
+      <option name="presentableId" value="LOCAL−00002" />
+      <updated>1768823913059</updated>
+    </task>
+    <task id="LOCAL−00003" summary="dd">
+      <option name="closed" value="true" />
+      <created>1768824257045</created>
+      <option name="number" value="LOCAL−00003" />
+      <option name="presentableId" value="LOCAL−00003" />
+      <updated>1768824257045</updated>
+    </task>
+    <task id="LOCAL−00004" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1768824649424</created>
+      <option name="number" value="LOCAL−00004" />
+      <option name="presentableId" value="LOCAL−00004" />
+      <updated>1768824649424</updated>
+    </task>
+    <task id="LOCAL−00005" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1768825830063</created>
+      <option name="number" value="LOCAL−00005" />
+      <option name="presentableId" value="LOCAL−00005" />
+      <updated>1768825830063</updated>
+    </task>
+    <task id="LOCAL−00006" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1768825858388</created>
+      <option name="number" value="LOCAL−00006" />
+      <option name="presentableId" value="LOCAL−00006" />
+      <updated>1768825858388</updated>
+    </task>
+    <task id="LOCAL−00007" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1768826322445</created>
+      <option name="number" value="LOCAL−00007" />
+      <option name="presentableId" value="LOCAL−00007" />
+      <updated>1768826322445</updated>
+    </task>
+    <task id="LOCAL−00008" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1768827404373</created>
+      <option name="number" value="LOCAL−00008" />
+      <option name="presentableId" value="LOCAL−00008" />
+      <updated>1768827404373</updated>
+    </task>
+    <task id="LOCAL−00009" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1768893948695</created>
+      <option name="number" value="LOCAL−00009" />
+      <option name="presentableId" value="LOCAL−00009" />
+      <updated>1768893948695</updated>
+    </task>
+    <task id="LOCAL−00010" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1769493721775</created>
+      <option name="number" value="LOCAL−00010" />
+      <option name="presentableId" value="LOCAL−00010" />
+      <updated>1769493721775</updated>
+    </task>
+    <task id="LOCAL−00011" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1769493789061</created>
+      <option name="number" value="LOCAL−00011" />
+      <option name="presentableId" value="LOCAL−00011" />
+      <updated>1769493789061</updated>
+    </task>
+    <task id="LOCAL−00012" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1769579100405</created>
+      <option name="number" value="LOCAL−00012" />
+      <option name="presentableId" value="LOCAL−00012" />
+      <updated>1769579100405</updated>
+    </task>
+    <task id="LOCAL−00013" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1769621318618</created>
+      <option name="number" value="LOCAL−00013" />
+      <option name="presentableId" value="LOCAL−00013" />
+      <updated>1769621318618</updated>
+    </task>
+    <task id="LOCAL−00014" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1769666633654</created>
+      <option name="number" value="LOCAL−00014" />
+      <option name="presentableId" value="LOCAL−00014" />
+      <updated>1769666633654</updated>
+    </task>
+    <task id="LOCAL−00015" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1769667409435</created>
+      <option name="number" value="LOCAL−00015" />
+      <option name="presentableId" value="LOCAL−00015" />
+      <updated>1769667409435</updated>
+    </task>
+    <task id="LOCAL−00016" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1769672066720</created>
+      <option name="number" value="LOCAL−00016" />
+      <option name="presentableId" value="LOCAL−00016" />
+      <updated>1769672066720</updated>
+    </task>
+    <task id="LOCAL−00017" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1769679097789</created>
+      <option name="number" value="LOCAL−00017" />
+      <option name="presentableId" value="LOCAL−00017" />
+      <updated>1769679097789</updated>
+    </task>
+    <task id="LOCAL−00018" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1769679117434</created>
+      <option name="number" value="LOCAL−00018" />
+      <option name="presentableId" value="LOCAL−00018" />
+      <updated>1769679117434</updated>
+    </task>
+    <task id="LOCAL−00019" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1769679224853</created>
+      <option name="number" value="LOCAL−00019" />
+      <option name="presentableId" value="LOCAL−00019" />
+      <updated>1769679224853</updated>
+    </task>
+    <task id="LOCAL−00020" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1770108948446</created>
+      <option name="number" value="LOCAL−00020" />
+      <option name="presentableId" value="LOCAL−00020" />
+      <updated>1770108948446</updated>
+    </task>
+    <task id="LOCAL−00021" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1770187515054</created>
+      <option name="number" value="LOCAL−00021" />
+      <option name="presentableId" value="LOCAL−00021" />
+      <updated>1770187515054</updated>
+    </task>
+    <task id="LOCAL−00022" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1770289323526</created>
+      <option name="number" value="LOCAL−00022" />
+      <option name="presentableId" value="LOCAL−00022" />
+      <updated>1770289323526</updated>
+    </task>
+    <task id="LOCAL−00023" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1770363675496</created>
+      <option name="number" value="LOCAL−00023" />
+      <option name="presentableId" value="LOCAL−00023" />
+      <updated>1770363675496</updated>
+    </task>
+    <task id="LOCAL−00024" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1770714591236</created>
+      <option name="number" value="LOCAL−00024" />
+      <option name="presentableId" value="LOCAL−00024" />
+      <updated>1770714591236</updated>
+    </task>
+    <task id="LOCAL−00025" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1770794765835</created>
+      <option name="number" value="LOCAL−00025" />
+      <option name="presentableId" value="LOCAL−00025" />
+      <updated>1770794765835</updated>
+    </task>
+    <task id="LOCAL−00026" summary="ddd">
+      <option name="closed" value="true" />
+      <created>1771171829201</created>
+      <option name="number" value="LOCAL−00026" />
+      <option name="presentableId" value="LOCAL−00026" />
+      <updated>1771171829202</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="dd" />
+    <MESSAGE value="ddd" />
+    <option name="LAST_COMMIT_MESSAGE" value="ddd" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/assigment1/src/Main.java</url>
+          <line>10</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
+  </component>
+</project>

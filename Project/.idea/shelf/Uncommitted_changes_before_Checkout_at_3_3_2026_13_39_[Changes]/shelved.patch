@@ -1,0 +1,338 @@
+Index: src/main/java/org/example/Main.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package org.example;\r\n\r\n//TIP To <b>Run</b> code, press <shortcut actionId=\"Run\"/> or\r\n// click the <icon src=\"AllIcons.Actions.Execute\"/> icon in the gutter.\r\npublic class Main {\r\n    static void main() {\r\n        //TIP Press <shortcut actionId=\"ShowIntentionActions\"/> with your caret at the highlighted text\r\n        // to see how IntelliJ IDEA suggests fixing it.\r\n        IO.println(String.format(\"Hello and welcome!\"));\r\n\r\n        for (int i = 1; i <= 5; i++) {\r\n            //TIP Press <shortcut actionId=\"Debug\"/> to start debugging your code. We have set one <icon src=\"AllIcons.Debugger.Db_set_breakpoint\"/> breakpoint\r\n            // for you, but you can always add more by pressing <shortcut actionId=\"ToggleLineBreakpoint\"/>.\r\n            IO.println(\"i = \" + i);\r\n        }\r\n    }\r\n}\r\n
+===================================================================
+diff --git a/src/main/java/org/example/Main.java b/src/main/java/org/example/Main.java
+--- a/src/main/java/org/example/Main.java	(revision b8f0876ab8ac2bf30ec0a5976dcc0a5ca1c0c45e)
++++ b/src/main/java/org/example/Main.java	(date 1772536562763)
+@@ -1,17 +1,7 @@
+ package org.example;
+ 
+-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+ public class Main {
+-    static void main() {
+-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
+-        // to see how IntelliJ IDEA suggests fixing it.
+-        IO.println(String.format("Hello and welcome!"));
+-
+-        for (int i = 1; i <= 5; i++) {
+-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
+-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
+-            IO.println("i = " + i);
+-        }
++    public static void main(String[] args) {
++        Airport.launch(Airport.class);
+     }
+-}
++}
+\ No newline at end of file
+Index: pom.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\r\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\r\n    <modelVersion>4.0.0</modelVersion>\r\n\r\n    <groupId>org.example</groupId>\r\n    <artifactId>Project</artifactId>\r\n    <version>1.0-SNAPSHOT</version>\r\n\r\n    <properties>\r\n        <maven.compiler.source>25</maven.compiler.source>\r\n        <maven.compiler.target>25</maven.compiler.target>\r\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\r\n    </properties>\r\n\r\n</project>
+===================================================================
+diff --git a/pom.xml b/pom.xml
+--- a/pom.xml	(revision b8f0876ab8ac2bf30ec0a5976dcc0a5ca1c0c45e)
++++ b/pom.xml	(date 1772530514233)
+@@ -1,7 +1,7 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+ <project xmlns="http://maven.apache.org/POM/4.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
++         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
++         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+     <modelVersion>4.0.0</modelVersion>
+ 
+     <groupId>org.example</groupId>
+@@ -13,5 +13,23 @@
+         <maven.compiler.target>25</maven.compiler.target>
+         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+     </properties>
++    <dependencies>
++        <dependency> <groupId>org.openjfx</groupId> <artifactId>javafx</artifactId> <version>20.0.1</version> <type>pom</type> </dependency>
++        <dependency> <groupId>org.openjfx</groupId> <artifactId>javafx-graphics</artifactId> <version>20.0.1</version> </dependency>
++        <dependency> <groupId>org.openjfx</groupId> <artifactId>javafx-fxml</artifactId> <version>20.0.1</version> </dependency>
++        <dependency> <groupId>org.openjfx</groupId> <artifactId>javafx-controls</artifactId> <version>20.0.1</version> </dependency>
++    </dependencies>
+ 
++    <build>
++        <plugins>
++            <plugin>
++                <groupId>org.openjfx</groupId>
++                <artifactId>javafx-maven-plugin</artifactId>
++                <version> 0.0.8</version>
++                <configuration>
++                    <mainClass>org.example.Main</mainClass>
++                </configuration>
++            </plugin>
++        </plugins>
++    </build>
+ </project>
+\ No newline at end of file
+Index: src/main/java/org/example/Passenger.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package org.example;\r\n\r\n\r\n\r\nimport java.util.Random;\r\n\r\npublic class Passenger {\r\n    private double luggage;\r\n    private double carryOnLuggage;\r\n    private TicketType ticketType;\r\n    private FlightType flightType;\r\n    private LuggageType checkinLuggageType;\r\n\r\n    private static final Random random = new Random();\r\n\r\n    public Passenger() {\r\n        this.luggage = 5 + random.nextInt(26);\r\n\r\n        this.checkinLuggageType = (this.luggage > 25) ? LuggageType.Oversized : LuggageType.Standard;\r\n\r\n        this.flightType = random.nextBoolean() ? FlightType.DOMESTIC : FlightType.INTERNATIONAL;\r\n\r\n        TicketType[] ticketTypes = TicketType.values();\r\n        this.ticketType = ticketTypes[random.nextInt(ticketTypes.length)];\r\n        this.carryOnLuggage = generateCarryonWeight();\r\n\r\n\r\n    }\r\n\r\n    private double generateCarryonWeight() {\r\n        switch (ticketType) {\r\n            case ECONOMY:\r\n                return 8 * random.nextDouble();\r\n            case BUSINESS:\r\n                return truncatedNormal(5, 1.5, 0, 8);\r\n            case FIRST_CLASS:\r\n                return truncatedNormal(6, 1.0, 0, 8);\r\n            default:\r\n                return 0;\r\n        }\r\n    }\r\n\r\n    private double truncatedNormal(double mean, double std, double min, double max) {\r\n        double value;\r\n        do {\r\n            value = mean + std * random.nextGaussian();\r\n        } while (value < min || value > max);\r\n     return value;\r\n    }\r\n\r\n\r\n    public double getLuggage() {\r\n        return luggage;\r\n    }\r\n\r\n    public TicketType getType() {\r\n        return ticketType;\r\n    }\r\n\r\n    public FlightType getFlightType() {\r\n        return flightType;\r\n    }\r\n\r\n    public double getCarryonluggage() {\r\n        return carryOnLuggage;\r\n    }\r\n    public LuggageType getLuggageType() {\r\n        return checkinLuggageType;\r\n    }\r\n    public boolean isEligibleForCheckin() {\r\n        if (checkinLuggageType == LuggageType.Oversized) {\r\n            return false;\r\n        }\r\n\r\n            return switch (ticketType) {\r\n                case ECONOMY -> random.nextDouble() < 0.3;\r\n                case BUSINESS -> random.nextDouble() < 0.7;\r\n                case FIRST_CLASS -> random.nextDouble() < 0.9;\r\n                default -> false;\r\n            };\r\n        }\r\n\r\n\r\n\r\n    @Override\r\n    public String toString() {\r\n    return ticketType + \" passenger, \" + luggage + \" kg checked luggage, \" +\r\n            carryOnLuggage + \" kg carry-on, \" + checkinLuggageType;\r\n\r\n    }\r\n}\r\n\r\n\r\n
+===================================================================
+diff --git a/src/main/java/org/example/Passenger.java b/src/main/java/org/example/Passenger.java
+--- a/src/main/java/org/example/Passenger.java	(revision b8f0876ab8ac2bf30ec0a5976dcc0a5ca1c0c45e)
++++ b/src/main/java/org/example/Passenger.java	(date 1772377944322)
+@@ -1,43 +1,51 @@
+ package org.example;
+ 
+-
+-
+ import java.util.Random;
+ 
+ public class Passenger {
++
+     private double luggage;
+     private double carryOnLuggage;
+     private TicketType ticketType;
+     private FlightType flightType;
+     private LuggageType checkinLuggageType;
++    private boolean eligibleForSelfCheckin;
++    private double arrivalTime;
++    private double departureTime;
++    private double serviceStartTime;
+ 
+     private static final Random random = new Random();
+ 
+     public Passenger() {
++
+         this.luggage = 5 + random.nextInt(26);
+ 
+-        this.checkinLuggageType = (this.luggage > 25) ? LuggageType.Oversized : LuggageType.Standard;
++        this.checkinLuggageType =
++                (this.luggage > 25)
++                        ? LuggageType.Oversized
++                        : LuggageType.Standard;
+ 
+-        this.flightType = random.nextBoolean() ? FlightType.DOMESTIC : FlightType.INTERNATIONAL;
++        this.flightType =
++                random.nextBoolean()
++                        ? FlightType.DOMESTIC
++                        : FlightType.INTERNATIONAL;
+ 
+         TicketType[] ticketTypes = TicketType.values();
+-        this.ticketType = ticketTypes[random.nextInt(ticketTypes.length)];
++        this.ticketType =
++                ticketTypes[random.nextInt(ticketTypes.length)];
++
+         this.carryOnLuggage = generateCarryonWeight();
+ 
+ 
++        this.eligibleForSelfCheckin = determineEligibility(random);
+     }
+ 
+     private double generateCarryonWeight() {
+-        switch (ticketType) {
+-            case ECONOMY:
+-                return 8 * random.nextDouble();
+-            case BUSINESS:
+-                return truncatedNormal(5, 1.5, 0, 8);
+-            case FIRST_CLASS:
+-                return truncatedNormal(6, 1.0, 0, 8);
+-            default:
+-                return 0;
+-        }
++        return switch (ticketType) {
++            case ECONOMY -> 8 * random.nextDouble();
++            case BUSINESS -> truncatedNormal(5, 1.5, 0, 8);
++            case FIRST_CLASS -> truncatedNormal(6, 1.0, 0, 8);
++        };
+     }
+ 
+     private double truncatedNormal(double mean, double std, double min, double max) {
+@@ -45,9 +53,24 @@
+         do {
+             value = mean + std * random.nextGaussian();
+         } while (value < min || value > max);
+-     return value;
++        return value;
+     }
+ 
++    private boolean determineEligibility(Random random) {
++        if (checkinLuggageType == LuggageType.Oversized) {
++            return false;
++        }
++
++        return switch (ticketType) {
++            case ECONOMY -> random.nextDouble() < 0.3;
++            case BUSINESS -> random.nextDouble() < 0.7;
++            case FIRST_CLASS -> random.nextDouble() < 0.9;
++        };
++    }
++
++    public boolean isEligibleForCheckin() {
++        return eligibleForSelfCheckin;
++    }
+ 
+     public double getLuggage() {
+         return luggage;
+@@ -64,30 +87,44 @@
+     public double getCarryonluggage() {
+         return carryOnLuggage;
+     }
++
+     public LuggageType getLuggageType() {
+         return checkinLuggageType;
+     }
+-    public boolean isEligibleForCheckin() {
+-        if (checkinLuggageType == LuggageType.Oversized) {
+-            return false;
+-        }
++
++    public void setArrivalTime(double arrivalTime) {
++        this.arrivalTime = arrivalTime;
++    }
++    public double getArrivalTime() {
++        return arrivalTime;
++    }
++    public void setServiceStartTime(double serviceStartTime) {
++        this.serviceStartTime = serviceStartTime;
++    }
++    public double getServiceStartTime() {
++        return serviceStartTime;
+ 
+-            return switch (ticketType) {
+-                case ECONOMY -> random.nextDouble() < 0.3;
+-                case BUSINESS -> random.nextDouble() < 0.7;
+-                case FIRST_CLASS -> random.nextDouble() < 0.9;
+-                default -> false;
+-            };
+-        }
+-
+-
++    }
++    public void setDepartureTime(double departureTime) {
++        this.departureTime = departureTime;
++    }
++    public double getDepartureTime() {
++        return departureTime;
++    }
++    public double getWaitingTime() {
++        return serviceStartTime - arrivalTime;
++    }
++    public double getSystemTime() {
++        return departureTime - arrivalTime;
++    }
+ 
+     @Override
+     public String toString() {
+-    return ticketType + " passenger, " + luggage + " kg checked luggage, " +
+-            carryOnLuggage + " kg carry-on, " + checkinLuggageType;
+-
++        return ticketType + " passenger, "
++                + luggage + " kg checked luggage, "
++                + carryOnLuggage + " kg carry-on, "
++                + checkinLuggageType
++                + ", self-checkin eligible: "
++                + eligibleForSelfCheckin;
+     }
+-}
+-
+-
++}
+\ No newline at end of file
+Index: src/main/java/org/example/AirportService.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package org.example;\r\n\r\nclass AirportService {\r\n    public void processPassenger(Passenger passenger) {\r\n\r\n        String checkinQueue;\r\n        if (passenger.getLuggageType() == LuggageType.Oversized) {\r\n            checkinQueue = \"Normal Check-in\";\r\n        } else if (passenger.getLuggageType() == LuggageType.Standard) {\r\n            if (passenger.isEligibleForCheckin()) {\r\n                checkinQueue = \"Self Check-in\";\r\n            }else {\r\n                checkinQueue = \"Normal Check-in\";\r\n            }\r\n        } else {\r\n                checkinQueue = \"No Check-in\";\r\n        }\r\n\r\n        String securityLane = switch (passenger.getType()) {\r\n            case ECONOMY -> \"Regular Security\";\r\n            case BUSINESS, FIRST_CLASS -> \"Fast Track Security\";\r\n            default -> \"Regular Security\";\r\n        };\r\n        double baseSecurityTime = switch (passenger.getType()) {\r\n            case ECONOMY -> 5;\r\n            case BUSINESS -> 3;\r\n            case FIRST_CLASS -> 2;\r\n            default -> 0;\r\n        };\r\n        double securityTime = baseSecurityTime * (1 + passenger.getCarryonluggage() / 10);\r\n\r\n\r\n        boolean goThroughCustoms = passenger.getFlightType() == FlightType.INTERNATIONAL;\r\n        double customsMultiplier = switch (passenger.getType()) {\r\n            case ECONOMY -> 1.0;\r\n            case BUSINESS -> 0.85;\r\n            case FIRST_CLASS -> 0.7;\r\n\r\n        };\r\n        double customsTime = goThroughCustoms ? 5 * customsMultiplier : 0;\r\n        double totalLuggage = passenger.getLuggage() + passenger.getCarryonluggage();\r\n\r\n        System.out.println(\"Passenger: \" + passenger.getType() + \", Flight: \" + passenger.getFlightType());\r\n        System.out.println(\"Check-in queue: \" + checkinQueue);\r\n        System.out.println(\"Security lane: \" + securityLane);\r\n        System.out.println(\"Total luggage: \" + totalLuggage + \" kg (Carry-on: \" + passenger.getCarryonluggage() + \" kg)\");\r\n        System.out.println(\"Go through customs? \" + (goThroughCustoms ? \"Yes\" : \"No\"));\r\n        if (goThroughCustoms) {\r\n            System.out.println(\"Estimated customs time: \" + String.format(\"%.2f\", customsTime) + \" min\");\r\n        }\r\n        System.out.println(\"Estimated security time: \" + String.format(\"%.2f\", securityTime) + \" min\");\r\n        System.out.println(\"---------------------------\");\r\n\r\n\r\n    }\r\n}
+===================================================================
+diff --git a/src/main/java/org/example/AirportService.java b/src/main/java/org/example/AirportService.java
+--- a/src/main/java/org/example/AirportService.java	(revision b8f0876ab8ac2bf30ec0a5976dcc0a5ca1c0c45e)
++++ b/src/main/java/org/example/AirportService.java	(date 1772525427516)
+@@ -1,56 +1,52 @@
+ package org.example;
+ 
+ class AirportService {
+-    public void processPassenger(Passenger passenger) {
++
++    // --- Determine check-in service point ---
++    public ServicePoint getCheckinPoint(Passenger passenger) {
++        if (passenger.getLuggageType() == LuggageType.Oversized)
++            return ServicePoint.NORMAL_CHECKIN;
+ 
+-        String checkinQueue;
+-        if (passenger.getLuggageType() == LuggageType.Oversized) {
+-            checkinQueue = "Normal Check-in";
+-        } else if (passenger.getLuggageType() == LuggageType.Standard) {
+-            if (passenger.isEligibleForCheckin()) {
+-                checkinQueue = "Self Check-in";
+-            }else {
+-                checkinQueue = "Normal Check-in";
+-            }
+-        } else {
+-                checkinQueue = "No Check-in";
+-        }
++        if (passenger.isEligibleForCheckin())
++            return ServicePoint.SELF_CHECKIN;
++
++        return ServicePoint.NORMAL_CHECKIN;
++    }
++
++    // --- Estimate check-in duration ---
++    public double getCheckinDuration(ServicePoint point) {
++        return point == ServicePoint.SELF_CHECKIN ? 2 : 5;
++    }
+ 
+-        String securityLane = switch (passenger.getType()) {
+-            case ECONOMY -> "Regular Security";
+-            case BUSINESS, FIRST_CLASS -> "Fast Track Security";
+-            default -> "Regular Security";
++    // --- Determine security service point ---
++    public ServicePoint getSecurityPoint(Passenger passenger) {
++        return switch (passenger.getType()) {
++            case ECONOMY -> ServicePoint.REGULAR_SECURITY;
++            case BUSINESS, FIRST_CLASS -> ServicePoint.FAST_TRACK_SECURITY;
+         };
+-        double baseSecurityTime = switch (passenger.getType()) {
++    }
++
++    // --- Estimate security processing time ---
++    public double getSecurityTime(Passenger passenger) {
++        double baseTime = switch (passenger.getType()) {
+             case ECONOMY -> 5;
+             case BUSINESS -> 3;
+             case FIRST_CLASS -> 2;
+-            default -> 0;
+         };
+-        double securityTime = baseSecurityTime * (1 + passenger.getCarryonluggage() / 10);
++        return baseTime * (1 + passenger.getCarryonluggage() / 10);
++    }
+ 
++    // --- Estimate customs processing time ---
++    public double getCustomsTime(Passenger passenger) {
++        if (passenger.getFlightType() != FlightType.INTERNATIONAL)
++            return 0;
+ 
+-        boolean goThroughCustoms = passenger.getFlightType() == FlightType.INTERNATIONAL;
+-        double customsMultiplier = switch (passenger.getType()) {
++        double multiplier = switch (passenger.getType()) {
+             case ECONOMY -> 1.0;
+             case BUSINESS -> 0.85;
+             case FIRST_CLASS -> 0.7;
+-
+         };
+-        double customsTime = goThroughCustoms ? 5 * customsMultiplier : 0;
+-        double totalLuggage = passenger.getLuggage() + passenger.getCarryonluggage();
+ 
+-        System.out.println("Passenger: " + passenger.getType() + ", Flight: " + passenger.getFlightType());
+-        System.out.println("Check-in queue: " + checkinQueue);
+-        System.out.println("Security lane: " + securityLane);
+-        System.out.println("Total luggage: " + totalLuggage + " kg (Carry-on: " + passenger.getCarryonluggage() + " kg)");
+-        System.out.println("Go through customs? " + (goThroughCustoms ? "Yes" : "No"));
+-        if (goThroughCustoms) {
+-            System.out.println("Estimated customs time: " + String.format("%.2f", customsTime) + " min");
+-        }
+-        System.out.println("Estimated security time: " + String.format("%.2f", securityTime) + " min");
+-        System.out.println("---------------------------");
+-
+-
++        return 5 * multiplier;
+     }
+ }
+\ No newline at end of file
