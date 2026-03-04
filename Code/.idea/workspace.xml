@@ -8,7 +8,25 @@
       <change afterPath="$PROJECT_DIR$/src/module61/Dictionary.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/src/module61/DictionaryController.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/src/module61/DictionaryView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Configuration.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Event.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/EventList.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/EventType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/LuggageType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Main.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Passenger.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/ServicePoint.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/TicketType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Transition.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Task/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src" beforeDir="false" afterPath="$PROJECT_DIR$/src" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/module4/ReadMe" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Project/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Task/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Task/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Task/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Task/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -233,8 +251,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.30387.90" />
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.30387.90" />
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.31033.145" />
       </set>
     </attachedChunks>
   </component>

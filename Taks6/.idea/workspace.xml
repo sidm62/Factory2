@@ -5,29 +5,68 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="aff210a9-618e-4d27-bd95-f630c91f959e" name="Changes" comment="dd">
-      <change afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/AirportController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/AirportView.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/CheckInEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/CustomsEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/Event.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/PassengerArrivalEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/PassengerEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/PassengerInfo.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/SecurityEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/ServicePoint.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/SimulationEngine.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/Simulationstats.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Task/src/main/java/org/example/controller/CurrencyController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Task/src/main/java/org/example/dao/CurrencyDao.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Task/src/main/java/org/example/datasource/MariaDbConnection.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Task/src/main/java/org/example/entity/Currency.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Code/.idea/Code.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Code/.idea/copilot.data.migration.ask2agent.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Code/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Code/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/.idea/copilot.data.migration.ask2agent.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/AirportController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/AirportView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Configuration.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Event.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/EventList.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/EventType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/FlightType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/LuggageType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Main.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Passenger.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/ServicePoint.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/TicketType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Transition.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Bernoulli.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Beta.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/BetaPrime.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Binomial.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Cauchy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/ChiSquare.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/ContinuousGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/DiscreteGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Distributions.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Erlang.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/FDistribution.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Gamma.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Generator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Geometric.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Invgamma.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/LogNormal.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Logistic.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/MetaGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Negexp.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Normal.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/ParameterException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Pareto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Pascal.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Poisson.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/RandomGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/SeedGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Seedable.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Tstudent.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Uniform.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/distributions/Weibull.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/java/org/example/Airport.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/java/org/example/HelloWorldApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/java/org/example/Main.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Task/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Code/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Code/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Code/src" beforeDir="false" afterPath="$PROJECT_DIR$/../Code/src" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Project/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project/src/main/java/org/example/AirportService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/AirportService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project/src/main/java/org/example/DatabaseService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project/src/main/java/org/example/EventType.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project/src/main/java/org/example/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project/src/main/java/org/example/Passenger.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Project/src/main/java/org/example/Passenger.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Project/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Task/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Task/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Task/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Task/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -70,33 +109,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.HelloWorld.executor&quot;: &quot;Run&quot;,
-    &quot;Application.HelloWorldApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;Application.org.example.module62.Main.executor&quot;: &quot;Run&quot;,
-    &quot;Application.org.example.module63.Main.executor&quot;: &quot;Run&quot;,
-    &quot;JavaMethodFindUsagesOptions.isSearchForTextOccurrences&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/sidru/IdeaProjects/Taks6/src/main/java/org/example/Main.java&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;terminal&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.HelloWorld.executor": "Run",
+    "Application.HelloWorldApplication.executor": "Run",
+    "Application.Main.executor": "Run",
+    "Application.org.example.module62.Main.executor": "Run",
+    "Application.org.example.module63.Main.executor": "Run",
+    "JavaMethodFindUsagesOptions.isSearchForTextOccurrences": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "simulator-structure",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/sidru/IdeaProjects/Taks6/src/main/java",
+    "list.type.of.created.stylesheet": "CSS",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "C:/Users/sidru/IdeaProjects/Taks6/src/main/java/org/example/Main.java",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "terminal",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\sidru\IdeaProjects\Taks6\src\main\java" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\sidru\IdeaProjects\Taks6\src\main\resources" />
       <recent name="C:\Users\sidru\IdeaProjects\Taks6\src\main\java\org\example\module63" />
