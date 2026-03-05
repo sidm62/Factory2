@@ -1,0 +1,14 @@
+setTimeScale(1000);
+
+ long desiredWallTime = (realStartTime + (long)((simTime - simStartTime) * getTimeScale()));
+            long now = System.currentTimeMillis();
+            long sleepTime = desiredWallTime - now;
+
+            if (sleepTime > 0) {
+                sleepTime = Math.min(sleepTime, maxSleep);  // ← sleep cap here
+                try {
+                    Thread.sleep(sleepTime);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
