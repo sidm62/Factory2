@@ -377,6 +377,27 @@ public abstract class ServicePoint {
 
         routeAfterCompletion(passenger);
     }
+    public void reset() {
+        this.arrivalCount = 0;
+        this.completionCount = 0;
+        this.queue.clear();
+        this.busyTime = 0;
+        this.cumulativeResponseTime = 0;
+        this.cumulativeWaitingTime = 0;
+
+        this.areaUnderQueueLengthCurve = 0;
+        this.lastQueueLengthUpdateTime = 0;
+        this.maxQueueLength = 0;
+
+        this.currentFactor = 1.0;
+        this.lastAdjustmentTime = 0.0;
+
+        this.currentServiceMean = baseServiceMean;
+        if (serviceGenerator instanceof Normal normal) {
+            normal.setMean(baseServiceMean);
+        }
+
+    }
 
 
 }

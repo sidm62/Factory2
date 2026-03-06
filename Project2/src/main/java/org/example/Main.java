@@ -1,7 +1,7 @@
 package org.example;
 
 import javafx.application.Application;
-import javafx.application.Platform;
+
 
 public class Main {
 
@@ -15,26 +15,34 @@ public class Main {
 
         engine.setDebugMode(true);
 
+
+
         // Seed first arrival
         engine.scheduleEvent(new Event(
                 0.0,
                 EventType.ARRIVAL_SYSTEM,
                 new Passenger(engine)
         ));
-
+        engine.setSpeedMultiplier(1.0);
         AirportView.setEngine(engine);
 
         // 🔥 Aja simulaatio taustasäikeessä
         Thread simThread = new Thread(() -> {
+            try {
+                // Annetaan JavaFX:lle 2 sekuntia aikaa käynnistyä ja avata ikkuna
+                Thread.sleep(2000);
 
-            engine.run();   // suorittuu nopeasti (ei sleepiä!)
-
-            Platform.runLater(AirportView::startAnimation);
+                System.out.println("Starting simulation engine...");
+                engine.run();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         });
 
+        simThread.setDaemon(true);
         simThread.start();
 
-        // 🔥 Käynnistä JavaFX
+// Käynnistä JavaFX
         Application.launch(AirportView.class, args);
     }
 }
