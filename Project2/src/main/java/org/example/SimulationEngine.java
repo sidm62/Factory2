@@ -154,9 +154,7 @@ public class SimulationEngine {
         eventList.schedule(event); // Use EventList method, not getEvents()
     }
 
-    public int getTotalPassengersCompleted() {
-        return totalPassengersCompleted;
-    }
+
 
     public double getSimulationEndTime() {
         return simulationEndTime;
@@ -178,19 +176,7 @@ public class SimulationEngine {
         return X * R;
     }
 
-    public void printSystemStatistics() {
 
-        double X = getSystemThroughput();
-        double R = getAverageSystemTime();
-        double L = getAverageNumberInSystem();
-
-        System.out.println("========== SYSTEM STATISTICS ==========");
-        System.out.printf("%-28s %d%n", "Total Completed (Passengers):", totalPassengersCompleted);
-        System.out.printf("%-28s %s%n", "Throughput (X):", f3(X));
-        System.out.printf("%-28s %s%n", "Average Journey Time (R):", f2(R));
-        System.out.printf("%-28s %s%n", "Average Number In System (L):", f2(L));
-        System.out.println("=======================================\n");
-    }
 
 
     private void finalizeServicePointStatistics() {
@@ -199,44 +185,8 @@ public class SimulationEngine {
         }
     }
 
-    private void printStatistics() {
 
-        double simulationTime = Clock.getInstance().getTime();
 
-        System.out.println("===== SERVICE POINT RESULTS =====");
-        System.out.println("Total Simulation Time: " + f2(simulationTime));
-        System.out.println();
-
-        for (ServicePoint sp : grouping) {
-
-            System.out.println("Service Point: " + sp.getServicePointName());
-            System.out.println("Arrivals: " + sp.getArrivalCount());
-            System.out.println("Completions: " + sp.getCompletionCount());
-
-            System.out.println("Avg Waiting Time: " +
-                    f2(sp.getAverageWaitingTime()));
-
-            System.out.println("Avg Service Time: " +
-                    f2(sp.getAverageServiceTime()));
-
-            System.out.println("Avg Response Time: " +
-                    f2(sp.getAverageResponseTime()));
-
-            System.out.println("Utilization: " +
-                    percent(sp.getUtilization(simulationTime)));
-
-            System.out.println("Avg Queue Length (Measured): " +
-                    f2(sp.getAverageQueueLength()));
-
-            System.out.println("Little's Law Lq (Predicted): " +
-                    f2(sp.getPredictedAverageQueueLength()));
-
-            System.out.println("Little's Law Error (%): " +
-                    percent(sp.getLittleLawQueueErrorPercent()));
-
-            System.out.println("-----------------------------------");
-        }
-    }
 
     public void recordPassengerCompletion(Passenger passenger) {
         totalPassengersCompleted++;
@@ -321,9 +271,8 @@ public class SimulationEngine {
         changeSpeed(this.timeScale);
     }
 
-    public double getSpeedMultiplier() {
-        return this.speedMultiplier;
-    }
+
+
 
     public synchronized void applyScenario(Scenario scenario) {
         System.out.println(">>> Applying scenario: " + scenario);
@@ -1005,18 +954,19 @@ public class SimulationEngine {
     }
 
 
-    public void exportServicePointCSV(String filename) {
+    // ---------- CSV EXPORT METHODS ----------
 
+    /**
+     * Tallentaa jokaisen palvelupisteen kootut tilastot.
+     */
+    public void exportServicePointCSV(String filename) {
         double simulationTime = Clock.getInstance().getTime();
 
         try (FileWriter writer = new FileWriter(filename)) {
-
             // Header
             writer.write("ServicePoint,Arrivals,Completions,AvgWaitingTime,AvgServiceTime,AvgResponseTime,Utilization,AvgQueueLength,LqPredicted,LqErrorPercent,MaxQueueLength\n");
 
-            // Rows
             for (ServicePoint sp : grouping) {
-
                 if (sp.getCompletionCount() == 0) continue;
 
                 writer.write(String.format("%s,%d,%d,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.2f,%d\n",
@@ -1033,73 +983,53 @@ public class SimulationEngine {
                         sp.getMaxQueueLength()
                 ));
             }
-
             System.out.println("Service point CSV exported: " + filename);
-
         } catch (IOException e) {
             e.printStackTrace();
         }
-
     }
 
+    /**
+     * Tallentaa järjestelmän yleiset suorituskykymittarit.
+     */
     public void exportSystemCSV(String filename) {
-
         double simulationTime = Clock.getInstance().getTime();
-
-        if (totalPassengersCompleted == 0) {
-            System.out.println("No completed passengers. System CSV not exported.");
-            return;
-        }
-
+        if (totalPassengersCompleted == 0) return;
 
         try (FileWriter writer = new FileWriter(filename)) {
-
             writer.write("Metric,Value\n");
-
             writer.write(String.format("TotalCompleted,%d\n", totalPassengersCompleted));
             writer.write(String.format("Throughput,%.3f\n", getSystemThroughput()));
             writer.write(String.format("AvgJourneyTime,%.3f\n", getAverageSystemTime()));
             writer.write(String.format("AvgNumberInSystem,%.3f\n", getAverageNumberInSystem()));
             writer.write(String.format("SimulationTime,%.3f\n", simulationTime));
-
             System.out.println("System CSV exported: " + filename);
-
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
+    /**
+     * Tallentaa matkustajakohtaiset reitit ja aikaleimat.
+     */
     public void exportPassengerCSV(String filename) {
-
         try (FileWriter writer = new FileWriter(filename)) {
-
-            // =============================
             // HEADER
-            // =============================
             writer.write("PassengerID,FlightType,TicketType,LuggageType,SelfCheckin,CarryOnWeight,SystemArrivalTime,DepartureTime,TotalJourneyTime");
-
             for (ServicePoint sp : grouping) {
                 String name = sp.getServicePointName().replace(" ", "_");
-                writer.write(",Queue_" + name);
-                writer.write(",ServiceStart_" + name);
-                writer.write(",ServiceCompletion_" + name);
-                writer.write(",Traversal_" + name);
+                writer.write(",Queue_" + name + ",ServiceStart_" + name + ",ServiceCompletion_" + name + ",Traversal_" + name);
             }
-
             writer.write("\n");
 
-            // =============================
             // ROWS
-            // =============================
             int id = 1;
-
             for (Passenger p : allPassengers) {
-
                 if (p.getDepartureTime() <= 0) continue;
 
                 writer.write(String.format("%d,%s,%s,%s,%b,%.3f,%.3f,%.3f,%.3f",
                         id,
-                        p.getFlightType(),
+                        p.isInternationalFlight() ? "International" : "Domestic",
                         p.getTicketType(),
                         p.getCheckinLuggageType(),
                         p.isEligibleForSelfCheckin(),
@@ -1110,44 +1040,29 @@ public class SimulationEngine {
                 ));
 
                 for (ServicePoint sp : grouping) {
-
                     String name = sp.getServicePointName();
-
-                    double queueTime = p.getQueueEntryTimeFor(name);
-                    double startTime = p.getServiceStartTimeFor(name);
-                    double completionTime = p.getServiceCompletionTimeFor(name);
-                    double traversalTime = p.getTraversalTimeFrom(name);
-
                     writer.write(String.format(",%.3f,%.3f,%.3f,%.3f",
-                            queueTime,
-                            startTime,
-                            completionTime,
-                            traversalTime
+                            p.getQueueEntryTimeFor(name),
+                            p.getServiceStartTimeFor(name),
+                            p.getServiceCompletionTimeFor(name),
+                            p.getTraversalTimeFrom(name)
                     ));
                 }
-
                 writer.write("\n");
                 id++;
             }
-
             System.out.println("Passenger CSV exported: " + filename);
-
         } catch (IOException e) {
             e.printStackTrace();
         }
-
-
-    }
-    public void setStepMode(boolean mode) {
-        this.stepMode = mode;
     }
 
-        public void requestNextStep()
-    { this.nextStepRequested = true; }
+    // ---------- CONTROL METHODS ----------
 
-    public boolean isStepMode() {
-        return stepMode;
-    }
+    public void setStepMode(boolean mode) { this.stepMode = mode; }
+    public void requestNextStep() { this.nextStepRequested = true; }
+    public boolean isStepMode() { return stepMode; }
+
     public void resetSimulation() {
         this.running = false;
         this.eventList = new EventList();
@@ -1165,12 +1080,5 @@ public class SimulationEngine {
         scheduleEvent(new Event(0, EventType.ARRIVAL_SYSTEM, new Passenger(this)));
         this.running = true;
     }
-
-
-
 }
-
-
-
-
 

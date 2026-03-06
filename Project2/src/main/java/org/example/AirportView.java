@@ -26,6 +26,7 @@ public class AirportView extends Application {
     private Pane animationPane;
     private TextArea infoArea = new TextArea();
 
+    // Matkustajat, jotka odottavat Step Mode -lupaa
     private static Map<Integer, Runnable> waitingPassengers = new HashMap<>();
 
     private static final double START_X = 50;
@@ -51,26 +52,26 @@ public class AirportView extends Application {
         createBottomPanel(root);
 
         Scene scene = new Scene(root, 1000, 800);
-        stage.setTitle("Airport Simulation - Visualizer");
+        stage.setTitle("Airport Simulation - Visualizer (TimeScale Mode)");
         stage.setScene(scene);
         stage.show();
 
-        // Käynnistetään moottori ensimmäisen kerran omassa säikeessään
+        // Käynnistetään moottori omassa säikeessään
         startNewSimulationThread();
     }
 
     private void startNewSimulationThread() {
         Thread simThread = new Thread(() -> {
             try {
-                // Annetaan JavaFX:lle 1 sekunti aikaa päivittää UI ennen simulaation alkua
-                Thread.sleep(1000);
-                System.out.println("Starting simulation engine...");
+                // Pieni viive, jotta UI ehtii latautua kunnolla
+                Thread.sleep(500);
+                System.out.println("Starting simulation engine (run)...");
                 engine.run();
             } catch (InterruptedException e) {
-                e.printStackTrace();
+                System.err.println("Simulation thread interrupted.");
             }
         });
-        simThread.setDaemon(true); // Sulkeutuu kun ohjelma suljetaan
+        simThread.setDaemon(true);
         simThread.start();
     }
 
@@ -117,21 +118,21 @@ public class AirportView extends Application {
         int nextStage = stage + 1;
 
         switch (stage) {
-            case 0:
+            case 0: // Check-in
                 if (p.getCheckinLuggageType() == LuggageType.OVERSIZED || !p.isEligibleForSelfCheckin()) {
                     targetX = 150 + 60; targetY = 180 + 30;
                 } else {
                     targetX = 150 + 60; targetY = 320 + 30;
                 }
                 break;
-            case 1:
+            case 1: // Security
                 if (p.usesFastTrackSecurity()) {
                     targetX = 400 + 60; targetY = 320 + 30;
                 } else {
                     targetX = 400 + 60; targetY = 180 + 30;
                 }
                 break;
-            case 2:
+            case 2: // Customs
                 if (p.isInternationalFlight()) {
                     targetX = 600 + 60; targetY = 250 + 30;
                 } else {
@@ -139,17 +140,19 @@ public class AirportView extends Application {
                     return;
                 }
                 break;
-            case 3:
+            case 3: // Boarding
                 targetX = 800 + 60; targetY = 250 + 30;
                 break;
-            default:
+            default: // Matka valmis
                 animationPane.getChildren().remove(node);
                 showPassengerInfo(p);
                 return;
         }
 
-        double duration = 1.0 / (engine != null ? engine.getSpeedMultiplier() : 1.0);
-        TranslateTransition move = new TranslateTransition(Duration.seconds(duration), node);
+        // Käytetään alkuperäistä timeScalea animaation kestona (muunnettuna sekunneiksi)
+        double durationSeconds = engine.getTimeScale() / 1000.0;
+
+        TranslateTransition move = new TranslateTransition(Duration.seconds(durationSeconds), node);
         move.setToX(targetX - START_X);
         move.setToY(targetY - START_Y);
 
@@ -168,12 +171,18 @@ public class AirportView extends Application {
         bottom.setPadding(new Insets(15));
         bottom.setStyle("-fx-background-color: #eee; -fx-border-color: #bbb; -fx-border-width: 1 0 0 0;");
 
+        // Alkuperäinen viiveen säätö (TimeScale)
         HBox speedBox = new HBox(10);
         speedBox.setAlignment(Pos.CENTER_LEFT);
-        Slider speedSlider = new Slider(1, 20, engine.getSpeedMultiplier());
-        speedSlider.setPrefWidth(200);
-        speedSlider.valueProperty().addListener((obs, old, val) -> engine.setSpeedMultiplier(val.doubleValue()));
-        speedBox.getChildren().addAll(new Label("Animaation nopeus:"), speedSlider);
+
+        // 100ms (nopea) - 2000ms (hidas). Oletusarvo esim. 500ms.
+        Slider timeScaleSlider = new Slider(100, 2000, engine.getTimeScale());
+        timeScaleSlider.setPrefWidth(200);
+        timeScaleSlider.valueProperty().addListener((obs, old, val) -> {
+            engine.setTimeScale(val.doubleValue());
+        });
+
+        speedBox.getChildren().addAll(new Label("Simulaation viive (ms):"), timeScaleSlider);
 
         HBox controls = new HBox(15);
         controls.setAlignment(Pos.CENTER_LEFT);
@@ -187,7 +196,6 @@ public class AirportView extends Application {
         Button nextBtn = new Button("Next Event >>");
         nextBtn.setDisable(true);
 
-        // --- REPLAY NAPPI ---
         Button replayBtn = new Button("Replay ↺");
         replayBtn.setStyle("-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold;");
 
@@ -204,10 +212,7 @@ public class AirportView extends Application {
         });
 
         replayBtn.setOnAction(e -> {
-            // 1. Pysäytetään moottori ja nollataan se
             engine.resetSimulation();
-
-            // 2. Tyhjennetään käyttöliittymä
             animationPane.getChildren().removeIf(n -> n instanceof Circle);
             infoArea.clear();
             waitingPassengers.clear();
@@ -215,8 +220,6 @@ public class AirportView extends Application {
             nextBtn.setDisable(true);
 
             infoArea.appendText(">>> Simulaatio nollattu. Aloitetaan alusta...\n");
-
-            // 3. Käynnistetään uusi säie
             startNewSimulationThread();
         });
 
