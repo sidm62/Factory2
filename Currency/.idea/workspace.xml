@@ -4,12 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6673cedc-42c9-406d-9beb-baa0de9dc85d" name="Changes" comment="Refactor AirportView to enhance animation and service point visualization; add Currency entity and DAO for currency conversion functionality">
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/module83/NumberProcessor.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/module83/PersonProcessor.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/module84/StreamTransformation.java" afterDir="false" />
+    <list default="true" id="6673cedc-42c9-406d-9beb-baa0de9dc85d" name="Changes" comment="Add NumberProcessor, PersonProcessor, and StreamTransformation classes for number and person data processing; implement filtering and transformation logic">
       <change beforePath="$PROJECT_DIR$/../Code/src" beforeDir="false" afterPath="$PROJECT_DIR$/../Code/src" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -151,12 +147,20 @@
       <option name="presentableId" value="LOCAL−00001" />
       <updated>1772692699895</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL−00002" summary="Add NumberProcessor, PersonProcessor, and StreamTransformation classes for number and person data processing; implement filtering and transformation logic">
+      <option name="closed" value="true" />
+      <created>1772982098769</created>
+      <option name="number" value="LOCAL−00002" />
+      <option name="presentableId" value="LOCAL−00002" />
+      <updated>1772982098769</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Refactor AirportView to enhance animation and service point visualization; add Currency entity and DAO for currency conversion functionality" />
-    <option name="LAST_COMMIT_MESSAGE" value="Refactor AirportView to enhance animation and service point visualization; add Currency entity and DAO for currency conversion functionality" />
+    <MESSAGE value="Add NumberProcessor, PersonProcessor, and StreamTransformation classes for number and person data processing; implement filtering and transformation logic" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add NumberProcessor, PersonProcessor, and StreamTransformation classes for number and person data processing; implement filtering and transformation logic" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

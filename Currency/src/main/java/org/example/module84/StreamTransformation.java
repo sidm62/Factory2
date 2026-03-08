@@ -15,7 +15,7 @@ public class StreamTransformation {
         numbers.add(3);
         numbers.add(4);
         numbers.add(5);
-
+//hhhoowd
 
 
         int result = numbers.stream().
