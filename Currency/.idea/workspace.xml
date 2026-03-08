@@ -5,9 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6673cedc-42c9-406d-9beb-baa0de9dc85d" name="Changes" comment="Refactor AirportView to enhance animation and service point visualization; add Currency entity and DAO for currency conversion functionality">
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/module83/NumberProcessor.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/module83/PersonProcessor.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/module84/StreamTransformation.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Code/src" beforeDir="false" afterPath="$PROJECT_DIR$/../Code/src" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project2/src/main/java/org/example/AirportView.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/AirportView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,17 +24,29 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
         <option value="FxmlFile" />
+        <option value="Class" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 7
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "sidm62"
+  }
 }]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/sidm62/Project2.git",
+    "accountId": "be167de5-8f9e-4f97-bb54-e49e2945113d"
+  }
+}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
   <component name="ProjectId" id="3AUB8k3MGrbmGbIneQjq4MhUluM" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -41,6 +55,9 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.Main.executor": "Run",
+    "Application.NumberProcessor.executor": "Run",
+    "Application.PersonProcessor.executor": "Run",
+    "Application.StreamTransformation.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -50,13 +67,52 @@
     "settings.editor.selected.configurable": "vcs.Git"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Application.StreamTransformation">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="org.example.Main" />
       <module name="Currency" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="org.example.*" />
+          <option name="PATTERN" value="org.example.module83.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="NumberProcessor" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="org.example.module83.NumberProcessor" />
+      <module name="Currency" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.module83.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PersonProcessor" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="org.example.module83.PersonProcessor" />
+      <module name="Currency" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.module83.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StreamTransformation" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="org.example.module84.StreamTransformation" />
+      <module name="Currency" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.module84.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -66,6 +122,9 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.StreamTransformation" />
+        <item itemvalue="Application.NumberProcessor" />
+        <item itemvalue="Application.PersonProcessor" />
         <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>
