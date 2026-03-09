@@ -17,6 +17,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.ArrayList;
 
+
+
 public class AirportView extends Application {
 
     private static SimulationEngine sharedEngine;
@@ -171,19 +173,43 @@ public class AirportView extends Application {
         bottom.setPadding(new Insets(15));
         bottom.setStyle("-fx-background-color: #eee; -fx-border-color: #bbb; -fx-border-width: 1 0 0 0;");
 
-        // Alkuperäinen viiveen säätö (TimeScale)
-        HBox speedBox = new HBox(10);
-        speedBox.setAlignment(Pos.CENTER_LEFT);
+        // --- SLIDER-ALUE (Kaikki 3 skaalaustekijää + visualisointiviive) ---
+        GridPane sliderGrid = new GridPane();
+        sliderGrid.setHgap(20); sliderGrid.setVgap(8);
 
-        // 100ms (nopea) - 2000ms (hidas). Oletusarvo esim. 500ms.
+        // 1. Animaation viive (Visualisointi)
         Slider timeScaleSlider = new Slider(100, 2000, engine.getTimeScale());
-        timeScaleSlider.setPrefWidth(200);
-        timeScaleSlider.valueProperty().addListener((obs, old, val) -> {
-            engine.setTimeScale(val.doubleValue());
+        timeScaleSlider.valueProperty().addListener((obs, old, val) -> engine.setTimeScale(val.doubleValue()));
+        sliderGrid.add(new Label("Animaation viive (ms):"), 0, 0);
+        sliderGrid.add(timeScaleSlider, 1, 0);
+
+        // 2. Kulkunopeus (Traversal Factor)
+        Slider walkSlider = new Slider(0.5, 2.0, engine.getTraversalSpeedFactor());
+        walkSlider.valueProperty().addListener((obs, old, val) -> {
+            try {
+                engine.setTraversalSpeedFactor(val.doubleValue());
+            } catch (Exception ex) { /* Validointi hoitaa, UI ei kaadu */ }
         });
+        sliderGrid.add(new Label("Kävelynopeus (kerroin):"), 0, 1);
+        sliderGrid.add(walkSlider, 1, 1);
 
-        speedBox.getChildren().addAll(new Label("Simulaation viive (ms):"), timeScaleSlider);
+        // 3. Saapumisnopeus (Arrival Factor) - Lisätään slider tällekin
+        Slider arrivalSlider = new Slider(0.5, 2.0, engine.getArrivalSpeedFactor());
+        arrivalSlider.valueProperty().addListener((obs, old, val) -> {
+            try {
+                engine.setArrivalSpeedFactor(val.doubleValue());
+            } catch (Exception ex) {
+                // Jos validointi (loadRatio) hylkää, palautetaan slider vanhaan arvoon
+                Platform.runLater(() -> {
+                    arrivalSlider.setValue(old.doubleValue());
+                    infoArea.appendText("!!! ESTETTY: Saapumisnopeus liian suuri suhteessa palveluun!\n");
+                });
+            }
+        });
+        sliderGrid.add(new Label("Matkustajavirta (kerroin):"), 2, 0);
+        sliderGrid.add(arrivalSlider, 3, 0);
 
+        // --- KONTROLLI-RIVI ---
         HBox controls = new HBox(15);
         controls.setAlignment(Pos.CENTER_LEFT);
 
@@ -196,9 +222,31 @@ public class AirportView extends Application {
         Button nextBtn = new Button("Next Event >>");
         nextBtn.setDisable(true);
 
+        // Staff Boost (Service Speed)
+        ToggleButton boostToggle = new ToggleButton("Staff Boost (Turbo)");
+        boostToggle.setStyle("-fx-font-weight: bold; -fx-base: #2ecc71;");
+        boostToggle.setOnAction(e -> {
+            try {
+                double factor = boostToggle.isSelected() ? 0.6 : 1.0;
+                engine.setServiceSpeedFactor(factor);
+
+                if (boostToggle.isSelected()) {
+                    boostToggle.setStyle("-fx-font-weight: bold; -fx-base: #e74c3c; -fx-text-fill: white;");
+                    infoArea.appendText(">>> STAFF BOOST: Henkilökunta nopeutettu.\n");
+                } else {
+                    boostToggle.setStyle("-fx-font-weight: bold; -fx-base: #2ecc71;");
+                    infoArea.appendText(">>> STAFF BOOST: Normaali nopeus.\n");
+                }
+            } catch (Exception ex) {
+                boostToggle.setSelected(false);
+                infoArea.appendText("!!! VIRHE: " + ex.getMessage() + "\n");
+            }
+        });
+
         Button replayBtn = new Button("Replay ↺");
         replayBtn.setStyle("-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold;");
 
+        // (Step mode & Replay logiikka säilyy samana...)
         stepToggle.setOnAction(e -> {
             boolean active = stepToggle.isSelected();
             engine.setStepMode(active);
@@ -217,19 +265,20 @@ public class AirportView extends Application {
             infoArea.clear();
             waitingPassengers.clear();
             stepToggle.setSelected(false);
+            boostToggle.setSelected(false);
+            boostToggle.setStyle("-fx-font-weight: bold; -fx-base: #2ecc71;");
             nextBtn.setDisable(true);
-
             infoArea.appendText(">>> Simulaatio nollattu. Aloitetaan alusta...\n");
             startNewSimulationThread();
         });
 
-        controls.getChildren().addAll(new Label("Skenaario:"), scenarioChooser, stepToggle, nextBtn, replayBtn);
+        controls.getChildren().addAll(new Label("Skenaario:"), scenarioChooser, stepToggle, nextBtn, boostToggle, replayBtn);
 
         infoArea.setEditable(false);
         infoArea.setPrefHeight(120);
         infoArea.setStyle("-fx-font-family: 'Courier New';");
 
-        bottom.getChildren().addAll(speedBox, controls, new Label("Tapahtumaloki:"), infoArea);
+        bottom.getChildren().addAll(sliderGrid, controls, new Label("Tapahtumaloki:"), infoArea);
         root.setBottom(bottom);
     }
 

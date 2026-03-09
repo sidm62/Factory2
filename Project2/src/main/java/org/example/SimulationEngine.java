@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Map;
 import org.example.AirportView.*;
 
+
+
 public class SimulationEngine {
 
     private EventList eventList;
@@ -48,6 +50,16 @@ public class SimulationEngine {
 
     private double baseArrivalLambda;
     private double currentArrivalLambda;
+    private volatile double arrivalSpeedFactor = 1.0;
+    private volatile double serviceSpeedFactor = 1.0;
+    private volatile double traversalSpeedFactor = 1.0;
+    private final double MIN_FACTOR = 0.5;
+    private final double MAX_FACTOR = 2.0;
+    private final double MAX_LOAD_RATIO = 1.29;
+
+    private double clamp(double value) {
+        return Math.max(MIN_FACTOR, Math.min(MAX_FACTOR, value));
+    }
 
 
     public SimulationEngine(double simulationEndTime, Configuration config) {
@@ -184,6 +196,46 @@ public class SimulationEngine {
             sp.finalizeStatistics();
         }
     }
+    public List<ServicePoint> getAllServicePoints() {
+        return new ArrayList<>(this.grouping);
+    }
+
+    private boolean validateFactors(double arrival, double service, double traversal) {
+        // 1. Absoluuttiset rajat
+        if (arrival < MIN_FACTOR || arrival > MAX_FACTOR) return false;
+        if (service < MIN_FACTOR || service > MAX_FACTOR) return false;
+
+        // 2. Vakaustarkistus (Pitäisi olla näin):
+        double loadRatio = arrival / service;
+        if (loadRatio > MAX_LOAD_RATIO) {
+            return false; // Liian suuri kuorma -> hylätään muutos
+        }
+
+        return true; // Kaikki kunnossa
+    }
+    public synchronized void setServiceSpeedFactor(double factor) throws Exception {
+        double clampedFactor = clamp(factor);
+        if (!validateFactors(arrivalSpeedFactor, clampedFactor, traversalSpeedFactor)) {
+            throw new Exception("Invalid service speed factor");
+        }
+        this.serviceSpeedFactor = clampedFactor;
+        for (ServicePoint sp : grouping) {
+            sp.adjustServiceTime(this.serviceSpeedFactor);
+        }
+        System.out.println("ServiceSpeedFactor on päivitetty:" + clampedFactor);
+
+    }
+    public double getArrivalSpeedFactor() {
+        return arrivalSpeedFactor;
+    }
+    public double getServiceSpeedFactor() {
+        return serviceSpeedFactor;
+    }
+    public double getTraversalSpeedFactor() {
+        return traversalSpeedFactor;
+    }
+
+
 
 
 
@@ -242,7 +294,6 @@ public class SimulationEngine {
         sp.adjustServiceTime(factor);
         sp.setLastAdjustmentTime(simulationTime);
     }
-
     public synchronized void changeSpeed(double newTimeScale) {
 
         if (newTimeScale <= 0) {
@@ -259,6 +310,7 @@ public class SimulationEngine {
         timeScale = newTimeScale;
     }
 
+
     public void setSpeedMultiplier(double multiplier) {
 
         if (multiplier <= 0) {
@@ -270,6 +322,26 @@ public class SimulationEngine {
         this.timeScale = newTimeScale;
         changeSpeed(this.timeScale);
     }
+    public synchronized void setArrivalSpeedFactor (double factor) throws Exception {
+        double clampedFactor = clamp(factor);
+        if (!validateFactors(clampedFactor, serviceSpeedFactor, traversalSpeedFactor)) {
+            throw new Exception("Invalid arrival speed factor");
+        }
+        this.arrivalSpeedFactor = clampedFactor;
+        double newLambda = baseArrivalLambda / arrivalSpeedFactor;
+        updateArrivalLambda(newLambda);
+        System.out.println("ArrivalSpeedFactor on päivitetty:" + clampedFactor);
+    }
+    public synchronized void setTraversalSpeedFactor (double factor) throws Exception {
+        double clampedFactor = clamp(factor);
+        if (!validateFactors(arrivalSpeedFactor, serviceSpeedFactor, clampedFactor)) {
+            throw new Exception("Invalid traversal speed factor");
+        }
+        this.traversalSpeedFactor = clampedFactor;
+        System.out.println("TraversalSpeedFactor on päivitetty:" + clampedFactor);
+    }
+
+
 
 
 
@@ -1080,5 +1152,6 @@ public class SimulationEngine {
         scheduleEvent(new Event(0, EventType.ARRIVAL_SYSTEM, new Passenger(this)));
         this.running = true;
     }
+
 }
 

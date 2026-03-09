@@ -10,13 +10,14 @@
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
         <class>org.example.entity.Currency</class>
+        <class>org.example.entity.Transaction</class>
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver"
                       value="org.mariadb.jdbc.Driver"/>
 
             <property name="jakarta.persistence.jdbc.url"
-                      value="jdbc:mariadb://localhost:3306/currencydb?useSsl=falseallowPublicKeyRetrieval=true"/>
+                      value="jdbc:mariadb://localhost:3306/currencydb?useSsl=false&amp;allowPublicKeyRetrieval=true"/>
 
             <property name="jakarta.persistence.jdbc.user"
                       value="root"/>
@@ -24,12 +25,14 @@
             <property name="jakarta.persistence.jdbc.password"
                       value="Jalkapallo12"/>
 
-            <!-- REQUIRED by your assignment -->
             <property name="jakarta.persistence.schema-generation.database.action"
-                      value="none"/>
+                      value="drop-and-create"/>
 
             <property name="hibernate.dialect"
                       value="org.hibernate.dialect.MariaDBDialect"/>
+
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
         </properties>
 
     </persistence-unit>
