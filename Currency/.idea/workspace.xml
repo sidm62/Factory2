@@ -5,17 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6673cedc-42c9-406d-9beb-baa0de9dc85d" name="Changes" comment="Add NumberProcessor, PersonProcessor, and StreamTransformation classes for number and person data processing; implement filtering and transformation logic">
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/transaction/Transaction.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project2/src/test/java/PassengerDataTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../Project2/src/test/java/SimulationEngineTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Code/src" beforeDir="false" afterPath="$PROJECT_DIR$/../Code/src" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/META-INF/persistence.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/META-INF/persistence.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project2/System.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/System.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project2/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project2/src/main/java/org/example/AirportView.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/AirportView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project2/src/main/java/org/example/ServicePoint.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/ServicePoint.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Project2/src/main/java/org/example/SimulationEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/SimulationEngine.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
