@@ -38,6 +38,9 @@ public class AirportView extends Application {
         sharedEngine = engine;
     }
 
+    public static AirportView getInstance() {
+        return instance;
+    }
     @Override
     public void start(Stage stage) {
         instance = this;
@@ -287,10 +290,22 @@ public class AirportView extends Application {
         waitingPassengers.clear();
     }
 
-    private void showPassengerInfo(Passenger p) {
+    public void showPassengerInfo(Passenger p) {
         Platform.runLater(() -> {
             infoArea.appendText(String.format("[%03d] %s | Valmis ajassa: %.1f\n",
                     p.getId(), p.getTicketType(), Clock.getInstance().getTime()));
+            infoArea.setScrollTop(Double.MAX_VALUE);
+        });
+    }
+    public void showFinalResults(double avgTime, int totalCompleted) {
+        Platform.runLater(() -> {
+            infoArea.appendText("\n" + "=".repeat(30) + "\n");
+            infoArea.appendText("   SIMULAATION LOPPUTULOKSET\n");
+            infoArea.appendText(String.format(" Valmistuneet: %d kpl\n", totalCompleted));
+            infoArea.appendText(String.format(" Keskiaika:    %.2f\n", avgTime));
+            infoArea.appendText("=".repeat(30) + "\n");
+
+            // Automaattinen rullaatminen loppuun
             infoArea.setScrollTop(Double.MAX_VALUE);
         });
     }

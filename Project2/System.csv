@@ -1,6 +1,6 @@
 Metric,Value
-TotalCompleted,6
-Throughput,0,015
-AvgJourneyTime,19,882
-AvgNumberInSystem,0,298
-SimulationTime,32,581
+TotalCompleted,274
+Throughput,0,685
+AvgJourneyTime,263,748
+AvgNumberInSystem,180,667
+SimulationTime,866,148

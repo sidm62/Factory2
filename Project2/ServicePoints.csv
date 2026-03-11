@@ -1,1 +1,7 @@
 ServicePoint,Arrivals,Completions,AvgWaitingTime,AvgServiceTime,AvgResponseTime,Utilization,AvgQueueLength,LqPredicted,LqErrorPercent,MaxQueueLength
+Normal Check-in,151,151,341,412,5,550,346,962,0,967,128,883,128,883,0,00,122
+Self Check-in,124,124,3,240,2,463,5,703,0,353,1,004,1,004,0,00,6
+Regular Security,172,172,90,594,4,789,95,383,0,951,38,956,38,956,0,00,45
+Fast Track Security,103,103,0,337,2,705,3,042,0,322,0,087,0,087,0,00,2
+Customs,79,79,0,127,1,828,1,956,0,167,0,025,0,025,0,00,1
+Boarding,274,274,2,621,2,491,5,112,0,788,1,795,1,795,0,00,5

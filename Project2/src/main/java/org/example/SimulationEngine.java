@@ -7,8 +7,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import org.example.AirportView.*;
-
 
 
 public class SimulationEngine {
@@ -26,7 +24,7 @@ public class SimulationEngine {
     private boolean stepMode = false;
     private boolean nextStepRequested = false;
 
-    private int totalPassengersCompleted;
+    int totalPassengersCompleted;
     private double cumulativeSystemTime;
 
 
@@ -211,7 +209,7 @@ public class SimulationEngine {
             return false; // Liian suuri kuorma -> hylätään muutos
         }
 
-        return true; // Kaikki kunnossa
+        return true;
     }
     public synchronized void setServiceSpeedFactor(double factor) throws Exception {
         double clampedFactor = clamp(factor);
@@ -244,6 +242,9 @@ public class SimulationEngine {
         totalPassengersCompleted++;
         double journeyTime = passenger.getTotalJourneyTime();
         cumulativeSystemTime += journeyTime;
+    }
+    public int getTotalPassengersCompleted() {
+        return this.totalPassengersCompleted;
     }
 
 

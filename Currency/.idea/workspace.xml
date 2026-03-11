@@ -5,7 +5,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6673cedc-42c9-406d-9beb-baa0de9dc85d" name="Changes" comment="Add NumberProcessor, PersonProcessor, and StreamTransformation classes for number and person data processing; implement filtering and transformation logic">
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/module81/Pen.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/module81/StringManipulator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/module82/PalindromeChecker.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/PalindromeCheckerTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/PenTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/StringManipulatorTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Code/src" beforeDir="false" afterPath="$PROJECT_DIR$/../Code/src" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Project2/Passengers.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/Passengers.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Project2/ServicePoints.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/ServicePoints.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Project2/System.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/System.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Project2/src/main/java/org/example/AirportController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/AirportController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Project2/src/main/java/org/example/AirportView.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/AirportView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Project2/src/main/java/org/example/SimulationEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Project2/src/main/java/org/example/SimulationEngine.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,6 +69,10 @@
     "Application.NumberProcessor.executor": "Run",
     "Application.PersonProcessor.executor": "Run",
     "Application.StreamTransformation.executor": "Run",
+    "JUnit.PalindromeCheckerTest.executor": "Run",
+    "JUnit.PenTest.canDrawDefault.executor": "Run",
+    "JUnit.StringManipulatorTest.executor": "Run",
+    "JUnit.StringManipulatorTest.testConvertToUpperCase.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -63,46 +82,12 @@
     "settings.editor.selected.configurable": "vcs.Git"
   }
 }]]></component>
-  <component name="RunManager" selected="Application.StreamTransformation">
-    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="org.example.Main" />
-      <module name="Currency" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="org.example.module83.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="NumberProcessor" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="org.example.module83.NumberProcessor" />
-      <module name="Currency" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="org.example.module83.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="PersonProcessor" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="org.example.module83.PersonProcessor" />
-      <module name="Currency" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="org.example.module83.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="RecentsManager">
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="" />
+    </key>
+  </component>
+  <component name="RunManager" selected="JUnit.PalindromeCheckerTest">
     <configuration name="StreamTransformation" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="org.example.module84.StreamTransformation" />
       <module name="Currency" />
@@ -116,12 +101,51 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="PalindromeCheckerTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Currency" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="PalindromeCheckerTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PenTest.canDrawDefault" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Currency" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="PenTest" />
+      <option name="METHOD_NAME" value="canDrawDefault" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StringManipulatorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Currency" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="StringManipulatorTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StringManipulatorTest.testConvertToUpperCase" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Currency" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="StringManipulatorTest" />
+      <option name="METHOD_NAME" value="testConvertToUpperCase" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.PalindromeCheckerTest" />
+        <item itemvalue="JUnit.StringManipulatorTest" />
+        <item itemvalue="JUnit.StringManipulatorTest.testConvertToUpperCase" />
+        <item itemvalue="JUnit.PenTest.canDrawDefault" />
         <item itemvalue="Application.StreamTransformation" />
-        <item itemvalue="Application.NumberProcessor" />
-        <item itemvalue="Application.PersonProcessor" />
-        <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>
   </component>
@@ -168,7 +192,14 @@
       <option name="presentableId" value="LOCAL−00004" />
       <updated>1772985305357</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL−00005" summary="Add NumberProcessor, PersonProcessor, and StreamTransformation classes for number and person data processing; implement filtering and transformation logic">
+      <option name="closed" value="true" />
+      <created>1773123732904</created>
+      <option name="number" value="LOCAL−00005" />
+      <option name="presentableId" value="LOCAL−00005" />
+      <updated>1773123732904</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
