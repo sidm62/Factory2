@@ -103,28 +103,22 @@ public class SimulationEngine {
 
     public double getTimeScale() {
         return timeScale;
-    } // getter and setter defined for timeScale in run() for realistic thread sleep
+    }
 
     public void setTimeScale(double timeScale) {
         this.timeScale = timeScale;
     }
 
-    private long getMaxSleep() {
-        return maxSleep;
-    }
+
 
     // ---------- Formatting Helpers ----------
-    private String f3(double v) {
-        return String.format("%.3f", v);
-    }
+
 
     private String f2(double v) {                    // Rules we’ll follow: Times → 2 decimalsRates → 3 decimalsUtilization → percentErrors → percentCSV → numeric only (no % symbols)
         return String.format("%.2f", v);
     }
 
-    private String percent(double v) {
-        return String.format("%.2f%%", v * 100);
-    }
+
 
     public Configuration getConfiguration() {
         return this.config;
@@ -226,9 +220,7 @@ public class SimulationEngine {
     public double getArrivalSpeedFactor() {
         return arrivalSpeedFactor;
     }
-    public double getServiceSpeedFactor() {
-        return serviceSpeedFactor;
-    }
+
     public double getTraversalSpeedFactor() {
         return traversalSpeedFactor;
     }

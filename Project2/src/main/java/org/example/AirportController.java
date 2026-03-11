@@ -5,36 +5,37 @@ import javafx.application.Platform;
 public class AirportController {
     private AirportView view;
 
-    public AirportController(AirportView view){
+    public AirportController(AirportView view) {
         this.view = view;
     }
 
-    public void runSimulation(Double endTime) {
-        Configuration config = new Configuration();
-        SimulationEngine engine = new SimulationEngine(endTime, config);
-
-        // 1. Luodaan uusi säie (Thread), jotta UI ei jäädy
-        Thread simulationThread = new Thread(() -> {
+    /**
+     Käynnistää Simulaation
+     */
+    public void startSimulation(SimulationEngine engine) {
+        Thread simThread = new Thread(() -> {
             try {
-                // Alustetaan ensimmäinen tapahtuma
-                engine.scheduleEvent(new Event(0.0, EventType.ARRIVAL_SYSTEM, new Passenger(engine)));
+                // Pieni viive, jotta UI ehtii asettua
+                Thread.sleep(500);
+                System.out.println("Controller: Käynnistetään simulaatio...");
 
-                // 2. Ajetaan simulaatio
+                // Suoritetaan simulaatiomoottorin ajo
                 engine.run();
 
-                // 3. Kun simulaatio on valmis, päivitetään UI (huom! Platform.runLater)
+                // Kun laskenta on valmis, päivitetään tulokset UI-säikeessä
                 Platform.runLater(() -> {
-                    view.showFinalResults(engine.getAverageSystemTime(), engine.totalPassengersCompleted);
-                    System.out.println("Simulaatio valmis ja tulokset viety CSV-tiedostoihin.");
+                    view.showFinalResults(
+                            engine.getAverageSystemTime(),
+                            engine.getTotalPassengersCompleted()
+                    );
                 });
 
-            } catch (Exception e) {
-                e.printStackTrace();
+            } catch (InterruptedException e) {
+                System.err.println("Controller: Simulaatiosäie keskeytyi.");
             }
         });
 
-        // Käynnistetään taustasäie
-        simulationThread.setDaemon(true); // Sulkeutuu automaattisesti, jos ohjelma suljetaan
-        simulationThread.start();
+        simThread.setDaemon(true);
+        simThread.start();
     }
 }

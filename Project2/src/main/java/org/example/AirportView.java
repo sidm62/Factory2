@@ -19,10 +19,12 @@ import java.util.ArrayList;
 
 
 
+
 public class AirportView extends Application {
 
     private static SimulationEngine sharedEngine;
     private static AirportView instance;
+    private AirportController controller;
 
     private SimulationEngine engine;
     private Pane animationPane;
@@ -44,6 +46,7 @@ public class AirportView extends Application {
     @Override
     public void start(Stage stage) {
         instance = this;
+        this.controller = new AirportController(this);
         if (sharedEngine == null) throw new IllegalStateException("Engine not set!");
         this.engine = sharedEngine;
 
@@ -61,24 +64,10 @@ public class AirportView extends Application {
         stage.setScene(scene);
         stage.show();
 
-        // Käynnistetään moottori omassa säikeessään
-        startNewSimulationThread();
+
+        controller.startSimulation(engine);
     }
 
-    private void startNewSimulationThread() {
-        Thread simThread = new Thread(() -> {
-            try {
-                // Pieni viive, jotta UI ehtii latautua kunnolla
-                Thread.sleep(500);
-                System.out.println("Starting simulation engine (run)...");
-                engine.run();
-            } catch (InterruptedException e) {
-                System.err.println("Simulation thread interrupted.");
-            }
-        });
-        simThread.setDaemon(true);
-        simThread.start();
-    }
 
     private void createServicePoints() {
         animationPane.getChildren().addAll(
@@ -272,7 +261,7 @@ public class AirportView extends Application {
             boostToggle.setStyle("-fx-font-weight: bold; -fx-base: #2ecc71;");
             nextBtn.setDisable(true);
             infoArea.appendText(">>> Simulaatio nollattu. Aloitetaan alusta...\n");
-            startNewSimulationThread();
+            controller.startSimulation(engine);
         });
 
         controls.getChildren().addAll(new Label("Skenaario:"), scenarioChooser, stepToggle, nextBtn, boostToggle, replayBtn);

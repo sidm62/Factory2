@@ -22,7 +22,7 @@ public class Main {
         engine.setSpeedMultiplier(1.0);
         AirportView.setEngine(engine);
 
-        // 🔥 Aja simulaatio taustasäikeessä
+        // Aja simulaatio taustasäikeessä
         Thread simThread = new Thread(() -> {
             try {
                 Thread.sleep(2000);
