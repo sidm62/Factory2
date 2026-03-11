@@ -307,7 +307,7 @@ public class AirportView extends Application {
 
             infoArea.appendText("=".repeat(35) + "\n");
 
-            // Automaattinen rullaaminen loppuun
+
             infoArea.setScrollTop(Double.MAX_VALUE);
         });
     }
