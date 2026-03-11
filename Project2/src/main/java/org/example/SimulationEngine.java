@@ -124,6 +124,42 @@ public class SimulationEngine {
         return this.config;
     }
 
+    public double getGlobalQueueError() {
+        double totalError = 0;
+        int count = 0;
+
+        for (ServicePoint sp : grouping) {
+            if (sp.getCompletionCount() > 0) {
+                totalError += sp.getLittleLawQueueError();
+                count++;
+            }
+        }
+
+        return count > 0 ? totalError / count : 0;
+    }
+
+    public double getGlobalAverageNumberInSystem() {
+        double totalPeople = 0;
+        for (ServicePoint sp : grouping) {
+            totalPeople += sp.getAverageNumberInSystem();
+        }
+     return totalPeople;
+    }
+    public double getLittleLawQueueError() {
+        double totalErrorPercent = 0;
+        int count = 0;
+
+        for (ServicePoint sp : grouping) {
+            if (sp.getCompletionCount() > 0) {
+                totalErrorPercent += sp.getLittleLawQueueErrorPercent();
+                count++;
+            }
+        }
+
+        return count > 0 ? totalErrorPercent / count : 0;
+    }
+
+
     private void initArrivalGenerator() {
 
         String type = config.getArrivalDistributionType();

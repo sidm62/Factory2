@@ -10,32 +10,45 @@ public class AirportController {
     }
 
     /**
-     Käynnistää Simulaation
+     * Käynnistää simulaation ja välittää analyyttiset tulokset näkymälle.
      */
     public void startSimulation(SimulationEngine engine) {
-        Thread simThread = new Thread(() -> {
-            try {
-                // Pieni viive, jotta UI ehtii asettua
-                Thread.sleep(500);
-                System.out.println("Controller: Käynnistetään simulaatio...");
 
-                // Suoritetaan simulaatiomoottorin ajo
-                engine.run();
+            Thread simThread = new Thread(() -> {
+                try {
+                    Thread.sleep(500);
+                    System.out.println("Controller: Käynnistetään simulaatio...");
 
-                // Kun laskenta on valmis, päivitetään tulokset UI-säikeessä
-                Platform.runLater(() -> {
-                    view.showFinalResults(
-                            engine.getAverageSystemTime(),
-                            engine.getTotalPassengersCompleted()
-                    );
-                });
+                    // 1. Suoritetaan simulaatio (Model suorittaa laskennan)
+                    engine.run();
 
-            } catch (InterruptedException e) {
-                System.err.println("Controller: Simulaatiosäie keskeytyi.");
-            }
-        });
+                    // 2. Kerätään tarvittavat tilastot moottorilta
+                    double avgTime = engine.getAverageSystemTime();
+                    int totalCompleted = engine.getTotalPassengersCompleted();
 
-        simThread.setDaemon(true);
-        simThread.start();
+                    // TÄRKEÄÄ: Tämä hakee nyt sen laskemasi keskiarvoprosentin kaikilta pisteiltä
+                    double validationErrorPercent = engine.getLittleLawQueueError();
+
+                    // 3. Päivitetään UI (View näyttää tulokset)
+                    Platform.runLater(() -> {
+                        view.showFinalResults(
+                                avgTime,
+                                totalCompleted,
+                                validationErrorPercent // UI saa prosentin (esim. 0.45)
+                        );
+                    });
+
+                } catch (InterruptedException e) {
+                    System.err.println("Controller: Simulaatiosäie keskeytyi.");
+                } catch (Exception e) {
+                    System.err.println("Controller: Virhe simulaation suorituksessa.");
+                    e.printStackTrace();
+                }
+            });
+
+            simThread.setDaemon(true); // Varmistaa, että säie kuolee, jos ohjelma suljetaan
+            simThread.start();
+        }
+
+
     }
-}

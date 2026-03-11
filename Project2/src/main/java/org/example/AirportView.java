@@ -286,15 +286,28 @@ public class AirportView extends Application {
             infoArea.setScrollTop(Double.MAX_VALUE);
         });
     }
-    public void showFinalResults(double avgTime, int totalCompleted) {
+    public void showFinalResults(double avgTime, int totalCompleted, double validationError) {
         Platform.runLater(() -> {
-            infoArea.appendText("\n" + "=".repeat(30) + "\n");
-            infoArea.appendText("   SIMULAATION LOPPUTULOKSET\n");
-            infoArea.appendText(String.format(" Valmistuneet: %d kpl\n", totalCompleted));
-            infoArea.appendText(String.format(" Keskiaika:    %.2f\n", avgTime));
-            infoArea.appendText("=".repeat(30) + "\n");
+            infoArea.appendText("\n" + "=".repeat(35) + "\n");
+            infoArea.appendText("     SIMULAATION LOPPUTULOKSET\n");
+            infoArea.appendText(String.format(" Valmistuneet matkustajat: %d kpl\n", totalCompleted));
+            infoArea.appendText(String.format(" Keskim. viipymäaika:     %.2f\n", avgTime));
 
-            // Automaattinen rullaatminen loppuun
+            // Näytetään Littlen lain mukainen virheprosentti
+            infoArea.appendText(String.format(" Validiteettivirhe (avg):  %.2f%%\n", validationError));
+
+            // Annetaan sanallinen arvio tarkkuudesta
+            if (validationError < 1.0) {
+                infoArea.appendText(" >>> Tila: Erittäin tarkka (Valid).\n");
+            } else if (validationError < 5.0) {
+                infoArea.appendText(" >>> Tila: Hyväksyttävä poikkeama.\n");
+            } else {
+                infoArea.appendText(" >>> Tila: Epävakaa (Tarkista kuormitus).\n");
+            }
+
+            infoArea.appendText("=".repeat(35) + "\n");
+
+            // Automaattinen rullaaminen loppuun
             infoArea.setScrollTop(Double.MAX_VALUE);
         });
     }

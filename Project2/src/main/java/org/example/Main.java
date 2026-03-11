@@ -1,55 +1,31 @@
 package org.example;
 
 import javafx.application.Application;
-import javafx.application.Platform;
 
 public class Main {
 
     public static void main(String[] args) {
+        // 1. Alustetaan konfiguraatio ja moottori
         Configuration config = new Configuration();
-        double simulationEndTime = 400;
+        double simulationEndTime = 1000; // Pidempi aika antaa tarkemmat tulokset
 
         SimulationEngine engine = new SimulationEngine(simulationEndTime, config);
-        engine.setDebugMode(true);
+        engine.setDebugMode(false); // Debug-tulostus hidastaa UI-animaatiota
 
-        // Seed first arrival
+        // 2. Asetetaan ensimmäinen saapuminen (siemen)
         engine.scheduleEvent(new Event(
                 0.0,
                 EventType.ARRIVAL_SYSTEM,
                 new Passenger(engine)
         ));
 
-        engine.setSpeedMultiplier(1.0);
+        // 3. Asetetaan alkunopeus
+        engine.setSpeedMultiplier(5.0); // 5x nopeus on hyvä aloitus
+
+        // 4. Välitetään moottori näkymälle
         AirportView.setEngine(engine);
 
-        // Aja simulaatio taustasäikeessä
-        Thread simThread = new Thread(() -> {
-            try {
-                Thread.sleep(2000);
-                System.out.println("Starting simulation engine...");
-
-                // 1. Aja simulaatio loppuun asti
-                engine.run();
-
-                // 2. KUN simulaatio on valmis, päivitä tulokset käyttöliittymään
-                Platform.runLater(() -> {
-                    // Oletetaan, että lisäät tämän metodin AirportView-luokkaan
-                    AirportView.getInstance().showFinalResults(
-                            engine.getAverageSystemTime(),
-                            engine.getTotalPassengersCompleted()
-                    );
-                    System.out.println("Simulaatio valmis ja tulokset päivitetty näkymään.");
-                });
-
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        });
-
-        simThread.setDaemon(true);
-        simThread.start();
-
-        // Käynnistä JavaFX
+        // 5. Käynnistetään JavaFX (Tämä kutsuu AirportView.start() -> Controller.startSimulation())
         Application.launch(AirportView.class, args);
     }
 }
