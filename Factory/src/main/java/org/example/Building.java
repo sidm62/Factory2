@@ -1,6 +1,6 @@
 package org.example;
 
-public class Building implements Tile {
+public class Building extends Tile {
 
     @Override
     public char getCharacter() {
@@ -8,7 +8,7 @@ public class Building implements Tile {
     }
 
     @Override
-    public String gettype() {
+    public String getType() {
         return "building";
     }
 
